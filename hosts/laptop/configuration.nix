@@ -72,6 +72,10 @@
 
   programs.hyprland.enable = true;
 
+  # Per-project dev environments: a project's .envrc (e.g. `use flake`) loads
+  # its packages automatically when you cd into it. nix-direnv caches them.
+  programs.direnv.enable = true;
+
   # Fonts
   fonts.packages = with pkgs; [
     nerd-fonts.jetbrains-mono  # terminal font (kitty, see home.nix)
