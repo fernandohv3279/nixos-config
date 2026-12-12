@@ -71,7 +71,6 @@
   nixpkgs.config.allowUnfree = true;
 
   programs.hyprland.enable = true;
-  programs.waybar.enable = true;
 
   # Icon fonts for waybar
   fonts.packages = with pkgs; [
