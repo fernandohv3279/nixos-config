@@ -121,6 +121,18 @@
     };
   };
 
+  ###########
+  ## Kitty ##
+  ###########
+  programs.kitty = {
+    enable = true;
+    font = {
+      name = "JetBrainsMono Nerd Font";
+      size = 11;
+    };
+    shellIntegration.mode = null;  # keep kitty's default (automatic) shell integration
+  };
+
   ############
   ## Waybar ##
   ############

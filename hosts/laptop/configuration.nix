@@ -72,10 +72,9 @@
 
   programs.hyprland.enable = true;
 
-  # Icon fonts for waybar
+  # Fonts
   fonts.packages = with pkgs; [
-    font-awesome               # icons used by waybar's default config
-    nerd-fonts.jetbrains-mono  # text font with icons built in, for our own config later
+    nerd-fonts.jetbrains-mono  # terminal font (kitty, see home.nix)
   ];
 
   # Sound: PipeWire, with PulseAudio/ALSA compatibility so every app works.
@@ -94,7 +93,6 @@
   # $ nix search wget
   environment.systemPackages = with pkgs; [
      vis
-     kitty
      librewolf
      git
      brightnessctl  # used by the brightness keys in hyprland.conf
