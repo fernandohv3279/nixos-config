@@ -11,7 +11,20 @@
     claude-code.packages.${pkgs.stdenv.hostPlatform.system}.default
     pkgs.sox    # audio recording, used by Claude Code dictation
     pkgs.wofi   # app launcher (SUPER+R)
+    pkgs.firefox
   ];
+
+  # Default apps (writes ~/.config/mimeapps.list)
+  xdg.mimeApps = {
+    enable = true;
+    defaultApplications = {
+      "text/html" = "firefox.desktop";
+      "application/xhtml+xml" = "firefox.desktop";
+      "x-scheme-handler/http" = "firefox.desktop";
+      "x-scheme-handler/https" = "firefox.desktop";
+      "x-scheme-handler/claude-cli" = "claude-code-url-handler.desktop";  # Claude Code login links
+    };
+  };
 
   ##############
   ## Hyprland ##
