@@ -1,0 +1,52 @@
+# nixos-config
+
+My NixOS + Home Manager setup (Hyprland, waybar, kitty).
+
+```
+flake.nix                    inputs (nixpkgs, home-manager, claude-code) and machines
+hosts/laptop/                system config for the laptop (hostname "nixos")
+home.nix                     user config: Hyprland, waybar, kitty, user packages
+```
+
+## Daily use
+
+```sh
+# apply changes (new files must be `git add`ed first)
+sudo nixos-rebuild switch --flake ~/nixos-config
+
+# update all inputs, then apply
+nix flake update --flake ~/nixos-config
+
+# update only Claude Code
+nix flake update claude-code --flake ~/nixos-config
+
+# something broke: boot the previous generation from the boot menu, or
+sudo nixos-rebuild switch --rollback
+```
+
+## Reinstall from scratch
+
+1. Install NixOS from the ISO (UEFI). Create user `fer`, keep hostname `nixos`.
+2. Boot into the new system, connect to Wi-Fi (`nmtui`), then:
+
+   ```sh
+   nix-shell -p git
+   git clone <REPO-URL> ~/nixos-config
+   cd ~/nixos-config
+
+   # this machine's disks/drivers replace the old ones
+   cp /etc/nixos/hardware-configuration.nix hosts/laptop/
+   git add -A
+
+   # flakes aren't enabled yet on a fresh install, so enable them for this one command
+   sudo NIX_CONFIG="experimental-features = nix-command flakes" \
+     nixos-rebuild switch --flake .#nixos
+   ```
+
+3. Reboot and log in (Hyprland).
+
+## New machine (e.g. a desktop)
+
+Copy `hosts/laptop/` to `hosts/<name>/`, put that machine's
+`hardware-configuration.nix` in it, set `networking.hostName = "<name>"`, and
+add a matching `nixosConfigurations.<name>` entry in `flake.nix`.
