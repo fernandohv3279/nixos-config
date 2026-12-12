@@ -134,6 +134,18 @@
     };
   };
 
+  #########
+  ## Git ##
+  #########
+  # Written to ~/.config/git/config
+  programs.git = {
+    enable = true;
+    settings.user = {
+      name = "Fernando Herrera";
+      email = "cafeherval@gmail.com";
+    };
+  };
+
   ###########
   ## Kitty ##
   ###########
