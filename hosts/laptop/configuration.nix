@@ -79,6 +79,18 @@
     nerd-fonts.jetbrains-mono  # text font with icons built in, for our own config later
   ];
 
+  # Sound: PipeWire, with PulseAudio/ALSA compatibility so every app works.
+  # Control volume with `wpctl` (e.g. `wpctl status`).
+  security.rtkit.enable = true;
+  services.pipewire = {
+    enable = true;
+    alsa.enable = true;
+    pulse.enable = true;
+  };
+
+  # Bluetooth (no GUI; pair with `bluetoothctl`)
+  hardware.bluetooth.enable = true;
+
   # List packages installed in system profile. To search, run:
   # $ nix search wget
   environment.systemPackages = with pkgs; [
@@ -86,6 +98,7 @@
      kitty
      librewolf
      git
+     brightnessctl  # used by the brightness keys in hyprland.conf
   ];
 
   nix.settings.experimental-features = [ "nix-command" "flakes" ];
