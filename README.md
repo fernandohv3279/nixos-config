@@ -30,8 +30,9 @@ sudo nixos-rebuild switch --rollback
 2. Boot into the new system, connect to Wi-Fi (`nmtui`), then:
 
    ```sh
-   nix-shell -p git
-   git clone <REPO-URL> ~/nixos-config
+   nix-shell -p git gh
+   gh auth login        # GitHub.com -> SSH -> generate new key -> browser
+   gh repo clone fernandohv3279/nixos-config ~/nixos-config
    cd ~/nixos-config
 
    # this machine's disks/drivers replace the old ones
