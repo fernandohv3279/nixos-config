@@ -102,6 +102,10 @@
      brightnessctl  # used by the brightness keys in hyprland.conf
   ];
 
+  # vis instead of nano: the default editor for git, sudoedit, systemctl edit, etc.
+  programs.nano.enable = false;
+  environment.variables.EDITOR = "vis";
+
   nix.settings.experimental-features = [ "nix-command" "flakes" ];
 
   # Some programs need SUID wrappers, can be configured further or are
