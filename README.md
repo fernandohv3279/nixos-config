@@ -44,7 +44,8 @@ sudo nixos-rebuild switch --rollback
      nixos-rebuild switch --flake .#nixos
    ```
 
-3. Reboot and log in (Hyprland).
+3. Reboot (needed for sound) and log in (Hyprland).
+4. Commit and push the new hardware file: `git commit -am "new hardware" && git push`
 
 ## New machine (e.g. a desktop)
 
