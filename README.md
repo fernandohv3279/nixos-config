@@ -49,6 +49,7 @@ sudo nixos-rebuild switch --rollback
 
    ```sh
    nix-shell -p gh --run "gh auth login"   # GitHub.com -> SSH -> generate new key -> browser
+   cd nix-config
    git remote set-url origin git@github.com:fernandohv3279/nixos-config.git
    git commit -am "new hardware" && git push
    ```
