@@ -97,7 +97,6 @@
   # $ nix search wget
   environment.systemPackages = with pkgs; [
      vis
-     librewolf
      git
      brightnessctl  # used by the brightness keys in hyprland.conf
   ];

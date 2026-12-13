@@ -158,6 +158,18 @@
     shellIntegration.mode = null;  # keep kitty's default (automatic) shell integration
   };
 
+  ##########
+  ## Tmux ##
+  ##########
+  # Written to ~/.config/tmux/tmux.conf
+  # Home Manager's own defaults are old; these restore tmux's built-in ones.
+  programs.tmux = {
+    enable = true;
+    terminal = "tmux-256color";
+    keyMode = "vi";  # tmux picks vi itself when $EDITOR contains "vi"
+    clock24 = true;
+  };
+
   ############
   ## Waybar ##
   ############
