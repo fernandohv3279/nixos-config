@@ -30,9 +30,8 @@ sudo nixos-rebuild switch --rollback
 2. Boot into the new system, connect to Wi-Fi (`nmtui`), then:
 
    ```sh
-   nix-shell -p git gh
-   gh auth login        # GitHub.com -> SSH -> generate new key -> browser
-   gh repo clone fernandohv3279/nixos-config ~/nixos-config
+   nix-shell -p git
+   git clone https://github.com/fernandohv3279/nixos-config ~/nixos-config
    cd ~/nixos-config
 
    # this machine's disks/drivers replace the old ones
@@ -45,7 +44,14 @@ sudo nixos-rebuild switch --rollback
    ```
 
 3. Reboot (needed for sound) and log in (Hyprland).
-4. Commit and push the new hardware file: `git commit -am "new hardware" && git push`
+4. Set up an SSH key for GitHub (`gh` is only needed this once), then commit
+   and push the new hardware file:
+
+   ```sh
+   nix-shell -p gh --run "gh auth login"   # GitHub.com -> SSH -> generate new key -> browser
+   git remote set-url origin git@github.com:fernandohv3279/nixos-config.git
+   git commit -am "new hardware" && git push
+   ```
 
 ## New machine (e.g. a desktop)
 
