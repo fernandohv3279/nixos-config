@@ -77,6 +77,7 @@
 
       input = {
         kb_layout = "us";
+        kb_variant = "altgr-intl";  # AltGr+n = ñ, AltGr+a/e/i/o/u = á é í ó ú, AltGr+/ = ¿
         repeat_rate = 40;
         repeat_delay = 250;
         follow_mouse = 1;
