@@ -15,7 +15,6 @@
     pkgs.chromium  # fallback for sites that don't work in Firefox
     pkgs.transmission_4-gtk   # torrent client
     pkgs.mpv                  # video player
-    pkgs.zotero               # reference manager
   ];
 
   # Default apps (writes ~/.config/mimeapps.list)
