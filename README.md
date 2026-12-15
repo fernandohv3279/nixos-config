@@ -22,6 +22,10 @@ nix flake update claude-code --flake ~/nixos-config
 
 # something broke: boot the previous generation from the boot menu, or
 sudo nixos-rebuild switch --rollback
+
+# free disk space: delete generations older than 14 days and unused packages
+# (runs once; avoid -d, which deletes every old generation you could roll back to)
+sudo nix-collect-garbage --delete-older-than 14d
 ```
 
 ## Reinstall from scratch
