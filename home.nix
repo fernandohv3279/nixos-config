@@ -32,6 +32,8 @@
       "x-scheme-handler/http" = "firefox.desktop";
       "x-scheme-handler/https" = "firefox.desktop";
       "x-scheme-handler/claude-cli" = "claude-code-url-handler.desktop";  # Claude Code login links
+      "application/pdf" = "org.pwmt.zathura-pdf-mupdf.desktop";
+      "inode/directory" = "thunar.desktop";  # zathura's comic-book reader also claims folders
     };
   };
 
@@ -212,11 +214,11 @@
     mouse = true;  # wheel scrolls the history, click selects panes, drag resizes them
   };
 
-  ##########
-  ## Yazi ##
-  ##########
-  # Terminal file manager. Config would go to ~/.config/yazi/
-  programs.yazi.enable = true;
+  #############
+  ## Zathura ##
+  #############
+  # Keyboard-driven PDF reader (vi-style keys). Config would go to ~/.config/zathura/zathurarc
+  programs.zathura.enable = true;
 
   ###########
   ## Papis ##
