@@ -15,7 +15,13 @@
     pkgs.chromium  # fallback for sites that don't work in Firefox
     pkgs.transmission_4-gtk   # torrent client
     pkgs.mpv                  # video player
+    pkgs.wl-clipboard         # wl-copy / wl-paste: clipboard from the terminal
   ];
+
+  # Desktop helpers
+  services.hyprpolkitagent.enable = true;  # password prompt when an app needs admin rights (starts with Hyprland)
+  services.mako.enable = true;             # notifications, top-right, click to dismiss (starts on the first one)
+  services.cliphist.enable = true;         # clipboard history; SUPER+SHIFT+V opens it (see Hyprland binds)
 
   # Default apps (writes ~/.config/mimeapps.list)
   xdg.mimeApps = {
@@ -130,6 +136,8 @@
       hl.bind(mainMod .. " + M", hl.dsp.exit())
       hl.bind(mainMod .. " + V", hl.dsp.window.float({ action = "toggle" }))
       hl.bind(mainMod .. " + R", hl.dsp.exec_cmd(menu))
+      -- Clipboard history: pick an entry and it is copied again
+      hl.bind(mainMod .. " + SHIFT + V", hl.dsp.exec_cmd("cliphist list | hyprlauncher --dmenu | cliphist decode | wl-copy"))
       hl.bind(mainMod .. " + P", hl.dsp.window.pseudo())
       hl.bind(mainMod .. " + J", hl.dsp.layout("togglesplit"))
       hl.bind(mainMod .. " + F", hl.dsp.window.fullscreen())
@@ -203,6 +211,12 @@
     clock24 = true;
     mouse = true;  # wheel scrolls the history, click selects panes, drag resizes them
   };
+
+  ##########
+  ## Yazi ##
+  ##########
+  # Terminal file manager. Config would go to ~/.config/yazi/
+  programs.yazi.enable = true;
 
   ###########
   ## Papis ##
