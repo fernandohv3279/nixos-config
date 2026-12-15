@@ -59,3 +59,9 @@ sudo nixos-rebuild switch --rollback
 Copy `hosts/laptop/` to `hosts/<name>/`, put that machine's
 `hardware-configuration.nix` in it, set `networking.hostName = "<name>"`, and
 add a matching `nixosConfigurations.<name>` entry in `flake.nix`.
+
+## TODO
+
+- Rewrite the Hyprland config in `home.nix` in the new Lua format
+  (`wayland.windowManager.hyprland.configType = "lua"`). Until then every
+  rebuild shows a warning about `configType`; it's harmless.

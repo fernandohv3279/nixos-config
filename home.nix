@@ -172,6 +172,20 @@
     terminal = "tmux-256color";
     keyMode = "vi";  # tmux picks vi itself when $EDITOR contains "vi"
     clock24 = true;
+    mouse = true;  # wheel scrolls the history, click selects panes, drag resizes them
+  };
+
+  ###########
+  ## Papis ##
+  ###########
+  # Reference manager: one folder per paper (PDF + info.yaml).
+  # Written to ~/.config/papis/config
+  programs.papis = {
+    enable = true;
+    libraries.papers = {
+      isDefault = true;
+      settings.dir = "~/Documents/papers";  # papis' own default location
+    };
   };
 
   ############
