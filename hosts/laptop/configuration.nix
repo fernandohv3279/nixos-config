@@ -98,7 +98,7 @@
   environment.systemPackages = with pkgs; [
      vis
      git
-     brightnessctl  # used by the brightness keys in hyprland.conf
+     brightnessctl  # used by the brightness keys in the Hyprland config (home.nix)
   ];
 
   # vis instead of nano: the default editor for git, sudoedit, systemctl edit, etc.
