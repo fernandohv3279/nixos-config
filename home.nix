@@ -16,11 +16,16 @@
     pkgs.transmission_4-gtk   # torrent client
     pkgs.mpv                  # video player
     pkgs.wl-clipboard         # wl-copy / wl-paste: clipboard from the terminal
+    pkgs.kdePackages.dolphin  # file manager
   ];
 
   # Desktop helpers
   services.hyprpolkitagent.enable = true;  # password prompt when an app needs admin rights (starts with Hyprland)
-  services.mako.enable = true;             # notifications, top-right, click to dismiss (starts on the first one)
+  services.mako = {                        # notifications, top-right, click to dismiss (starts on the first one)
+    enable = true;
+    # "Do not disturb": hide notifications while this mode is on (toggled from waybar)
+    settings."mode=do-not-disturb".invisible = 1;
+  };
   services.cliphist.enable = true;         # clipboard history; SUPER+SHIFT+V opens it (see Hyprland binds)
 
   # Default apps (writes ~/.config/mimeapps.list)
@@ -33,7 +38,7 @@
       "x-scheme-handler/https" = "firefox.desktop";
       "x-scheme-handler/claude-cli" = "claude-code-url-handler.desktop";  # Claude Code login links
       "application/pdf" = "org.pwmt.zathura-pdf-mupdf.desktop";
-      "inode/directory" = "thunar.desktop";  # zathura's comic-book reader also claims folders
+      "inode/directory" = "org.kde.dolphin.desktop";  # zathura's comic-book reader also claims folders
     };
   };
 
@@ -132,10 +137,12 @@
       local mainMod  = "SUPER"
       local terminal = "kitty"
       local menu     = "hyprlauncher"
+      local fileManager = "dolphin"
 
       hl.bind(mainMod .. " + Q", hl.dsp.exec_cmd(terminal))
       hl.bind(mainMod .. " + C", hl.dsp.window.close())
       hl.bind(mainMod .. " + M", hl.dsp.exit())
+      hl.bind(mainMod .. " + E", hl.dsp.exec_cmd(fileManager))
       hl.bind(mainMod .. " + V", hl.dsp.window.float({ action = "toggle" }))
       hl.bind(mainMod .. " + R", hl.dsp.exec_cmd(menu))
       -- Clipboard history: pick an entry and it is copied again
@@ -242,9 +249,15 @@
     settings.main = {
       modules-left = [ "hyprland/workspaces" ];
       modules-center = [ "clock" ];
-      modules-right = [ "wireplumber" "network" "battery" "tray" ];
+      modules-right = [ "custom/notifications" "wireplumber" "network" "battery" "tray" ];
 
       clock.format = "{:%a %d %b  %H:%M}";
+      # Click to toggle mako's do-not-disturb mode; signal 8 refreshes the label
+      "custom/notifications" = {
+        exec = "makoctl mode | grep -qx do-not-disturb && echo 'notif off' || echo 'notif on'";
+        on-click = "makoctl mode -t do-not-disturb && pkill -RTMIN+8 waybar";
+        signal = 8;
+      };
       wireplumber = {
         format = "vol {volume}%";
         format-muted = "vol muted";
