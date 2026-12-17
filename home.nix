@@ -17,6 +17,7 @@
     pkgs.mpv                  # video player
     pkgs.wl-clipboard         # wl-copy / wl-paste: clipboard from the terminal
     pkgs.kdePackages.dolphin  # file manager
+    pkgs.tree                 # show a folder's contents as a tree
   ];
 
   # Desktop helpers
