@@ -27,6 +27,13 @@
     # "Do not disturb": hide notifications while this mode is on (toggled from waybar)
     settings."mode=do-not-disturb".invisible = 1;
   };
+  services.hyprsunset = {                  # night light: warmer screen in the evening
+    enable = true;
+    settings.profile = [
+      { time = "5:00";  identity = true; }      # normal colors from 7:00
+      { time = "18:00"; temperature = 4000; }   # warm (4000 K) from 20:00
+    ];
+  };
   services.cliphist.enable = true;         # clipboard history; SUPER+SHIFT+V opens it (see Hyprland binds)
 
   # Default apps (writes ~/.config/mimeapps.list)
