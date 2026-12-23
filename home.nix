@@ -47,6 +47,17 @@
       "x-scheme-handler/claude-cli" = "claude-code-url-handler.desktop";  # Claude Code login links
       "application/pdf" = "org.pwmt.zathura-pdf-mupdf.desktop";
       "inode/directory" = "org.kde.dolphin.desktop";  # zathura's comic-book reader also claims folders
+
+      # Images: imv-dir opens the image plus the rest of its folder (arrows to flip)
+      "image/png" = "imv-dir.desktop";
+      "image/jpeg" = "imv-dir.desktop";
+      "image/gif" = "imv-dir.desktop";
+      "image/webp" = "imv-dir.desktop";
+      "image/bmp" = "imv-dir.desktop";
+      "image/tiff" = "imv-dir.desktop";
+      "image/svg+xml" = "imv-dir.desktop";
+      "image/avif" = "imv-dir.desktop";
+      "image/heif" = "imv-dir.desktop";
     };
   };
 
@@ -234,6 +245,18 @@
   #############
   # Keyboard-driven PDF reader (vi-style keys). Config would go to ~/.config/zathura/zathurarc
   programs.zathura.enable = true;
+
+  #########
+  ## Imv ##
+  #########
+  # Minimal image viewer: left/right = previous/next, up/down or i/o = zoom,
+  # h/j/k/l = pan, Ctrl+R = rotate, r = reset view, f = fullscreen, q = quit.
+  # Written to ~/.config/imv/config
+  programs.imv = {
+    enable = true;
+    # imv's built-in keys have no rotation (only its sample config does), so add it
+    settings.binds."<Ctrl+r>" = "rotate by 90";  # clockwise
+  };
 
   ###########
   ## Papis ##
