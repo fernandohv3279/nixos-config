@@ -76,6 +76,10 @@
   # its packages automatically when you cd into it. nix-direnv caches them.
   programs.direnv.enable = true;
 
+  # LocalSend: share files with nearby phones/computers on the same Wi-Fi.
+  # Installs the app and opens its port (53317) in the firewall so others can send to you.
+  programs.localsend.enable = true;
+
   # Fonts
   fonts.packages = with pkgs; [
     nerd-fonts.jetbrains-mono  # terminal font (kitty, see home.nix)
