@@ -265,6 +265,7 @@
   # Written to ~/.config/papis/config
   programs.papis = {
     enable = true;
+    settings.add-file-name = "{doc[ref]}";  # name added PDFs after the citation key
     libraries.papers = {
       isDefault = true;
       settings.dir = "~/Documents/papers";  # papis' own default location
