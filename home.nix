@@ -267,6 +267,7 @@
   programs.papis = {
     enable = true;
     settings.add-file-name = "{doc[ref]}";  # name added PDFs after the citation key
+    settings.use-git = true;                # papis commits its own changes to the library repo
     libraries.papers = {
       isDefault = true;
       settings.dir = "~/Documents/papers";  # papis' own default location
